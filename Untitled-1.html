@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ロイくんのお誕生日カウントダウン</title>
+  <style>
+    body {
+      font-family: "Meiryo";
+      background-color: #BDB76B;
+      color: #EEE8AA;
+      text-align: center;
+      padding-top: 50px;
+      
+    }
+    h1 {
+      font-size: 46px;
+      margin-bottom: 20px;
+    }
+    #countdown {
+      font-size: 58px;
+      margin-top: 20px;
+      color: #FAFAD2;
+    }
+    img {
+      margin-top: 10px;
+      max-width: 1000px;
+      border-radius: 20px;
+      flex-direction: column;
+      
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🐱 ロイくんのお誕生日まで</h1>
+  <div id="countdown">残り日数を計算中…</div>
+  <img src="c:\Users\neko8\Pictures\ロイくん\ロイくん.jpeg" alt="寝そべりロイくん">
+  <img src="c:\Users\neko8\Pictures\ロイくん\IMG_6523.jpeg"alt="見返りロイくん">
+  <script>
+    // 誕生日の日付（例：2025年12月25日）
+    const birthday = new Date("2025-11-6");
+
+    function updateCountdown() {
+      const today = new Date();
+      const timeDiff = birthday - today;
+      const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+      const countdownEl = document.getElementById("countdown");
+
+      if (daysLeft > 0) {
+        countdownEl.innerText = `残りあと ${daysLeft} 日`;
+      } else if (daysLeft === 0) {
+        countdownEl.innerText = "🎉 お誕生日おめでとう！ 🎉";
+      } else {
+        countdownEl.innerText = "🎉 過ぎちゃった！ 🎉";
+      }
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000 * 60 * 60); // 1時間ごとに更新
+  </script
+
+</body>
+</html>
